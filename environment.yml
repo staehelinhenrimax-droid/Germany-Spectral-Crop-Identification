@@ -1,17 +1,18 @@
-name: sds320
+name: spectralcrops-geoai
 channels:
   - conda-forge
   - nodefaults
+
 dependencies:
   - python=3.12
   - pip
-  
+
   # Notebook environment
   - jupyterlab
   - notebook
   - ipykernel
 
-  # Core Geospatial stack (Let Conda handle the C-dependencies)
+  # Core geospatial stack
   - gdal
   - proj
   - pyproj
@@ -19,11 +20,12 @@ dependencies:
   - rioxarray
   - xarray
   - geopandas
+  - pyarrow
   - shapely
   - fiona
   - pyogrio
 
-  # General scientific Python
+  # Scientific Python
   - numpy
   - pandas
   - matplotlib
@@ -32,21 +34,23 @@ dependencies:
   - tqdm
   - requests
 
-  # Cloud/data access
+  # Cloud and data access
   - boto3
   - s3fs
   - awscli
   - pystac-client
   - planetary-computer
+  - earthengine-api  # For the AlphaEarth notebook
 
-  # Use Pip for the GeoAI and specific rendering tools
+  # Packages installed through pip
   - pip:
-    - geoai-py
-    - torch
-    - torchgeo
-    - torchvision
-    - segment-geospatial
-    - folium
-    - leafmap
-    - localtileserver
-    - quackosm
+      - geoai-py
+      - torch
+      - torchgeo
+      - torchvision
+      - omnicloudmask
+      - segment-geospatial
+      - folium
+      - leafmap
+      - localtileserver
+      - quackosm

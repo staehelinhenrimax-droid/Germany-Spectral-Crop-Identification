@@ -33,15 +33,26 @@ See [data/README.md](data/README.md) for local paths, formats, and preparation n
 | `notebooks/Functionalized_workflow.ipynb` | Main Sentinel-2 workflow, including preprocessing, training, evaluation, and figures |
 | `notebooks/` | Main workflow and separate AlphaEarth experiment |
 | `scripts/` | Reusable preprocessing, training, and evaluation functions |
+| `environment.yml` | Conda environment and pip dependencies for the notebooks |
 | `data/README.md` | Input sources and local data layout |
 | `docs/` | Interactive comparison map published through GitHub Pages |
 
 ## How to run
 
-1. Clone this repository and open its root in VS Code or Jupyter.
-2. Select a Python Jupyter kernel with the project dependencies installed. The workflow uses GeoPandas, Rasterio, NumPy, pandas, Matplotlib, PyTorch, GeoAI, and OmniCloudMask. The optional AlphaEarth workflow also needs access to Google Earth Engine.
-3. Open `notebooks/Functionalized_workflow.ipynb` and set `project_dir` to the root of your checkout. Prepare the inputs listed in [data/README.md](data/README.md).
-4. Run the notebook in order from area selection through imagery preprocessing, mask generation, tiling, training, and evaluation. To reproduce the reported scores, use the original geographic split and the matching checkpoint. If those files are unavailable locally, rebuild the data and retrain before evaluating.
+Clone this repository and run these commands from its root:
+
+```bash
+conda env create -f environment.yml
+conda activate spectralcrops-geoai
+```
+
+Conda installs the packages in the nested `pip:` list as part of setup. If the environment already exists, run `conda env update -f environment.yml` to apply dependency changes.
+
+1. Open `notebooks/Functionalized_workflow.ipynb` in VS Code or Jupyter and select `spectralcrops-geoai` as the kernel.
+2. Set `project_dir` to the root of your checkout and prepare the inputs listed in [data/README.md](data/README.md).
+3. Run the notebook in order from area selection through imagery preprocessing, mask generation, tiling, training, and evaluation. To reproduce the reported scores, use the original geographic split and the matching checkpoint. If those files are unavailable locally, rebuild the data and retrain before evaluating.
+
+The optional AlphaEarth export workflow also requires Earth Engine authentication and a configured Google Cloud project.
 
 ## Results
 

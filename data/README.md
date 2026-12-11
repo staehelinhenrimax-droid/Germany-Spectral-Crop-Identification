@@ -2,6 +2,10 @@
 
 This directory holds local inputs and generated datasets for the 2023 Germany crop classification workflow. Paths below are relative to the repository root. See the [project README](../README.md) for notebook order and results.
 
+## Before processing data
+
+Create the `spectralcrops-geoai` Conda environment from the root `environment.yml` by following the [setup instructions](../README.md#how-to-run). The environment includes `pyarrow` for the EuroCropsV2 Parquet files, `omnicloudmask` for Sentinel-2 cloud masking, and `earthengine-api` for the optional AlphaEarth exports. Authenticate with Earth Engine and configure a Google Cloud project if you plan to run those exports.
+
 ## Source data
 
 | Source | What to obtain | Local use |
